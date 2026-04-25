@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Empresarial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">IL</div>
+            <div>
+                <strong>Inventario Local</strong>
+                <p>Panel empresarial</p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-link is-active" data-module="dashboard" type="button">Resumen</button>
+            <button class="nav-link" data-module="suppliers" type="button">Proveedores</button>
+            <button class="nav-link" data-module="products" type="button">Productos</button>
+            <button class="nav-link" data-module="customers" type="button">Clientes</button>
+            <button class="nav-link" data-module="orders" type="button">Pedidos</button>
+            <button class="nav-link" data-module="deliveries" type="button">Entregas</button>
+        </nav>
+
+        <section class="sidebar-panel">
+            <p class="panel-kicker">Operacion</p>
+            <h2>Control por modulos</h2>
+            <p>
+                Cada area trabaja en su propia vista: catalogo, clientes, pedidos y despacho.
+            </p>
+        </section>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <div>
+                <p class="panel-kicker" id="pageKicker">Resumen general</p>
+                <h1 id="pageTitle">Control operativo de inventario</h1>
+                <p id="pageDescription" class="page-description">
+                    Consulte los indicadores principales y navegue por cada modulo del sistema.
+                </p>
+            </div>
+            <div class="status-card">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Sistema activo</strong>
+                    <p>Informacion conectada a los endpoints REST.</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="module-screen is-visible" data-screen="dashboard">
+            <section class="kpi-grid">
+                <article class="kpi-card">
+                    <span>Productos</span>
+                    <strong id="productsCount">0</strong>
+                    <small>Catalogo disponible</small>
+                </article>
+                <article class="kpi-card">
+                    <span>Clientes</span>
+                    <strong id="customersCount">0</strong>
+                    <small>Base comercial</small>
+                </article>
+                <article class="kpi-card">
+                    <span>Pedidos</span>
+                    <strong id="ordersCount">0</strong>
+                    <small>Ordenes registradas</small>
+                </article>
+                <article class="kpi-card emphasis">
+                    <span>Stock total</span>
+                    <strong id="stockValue">0</strong>
+                    <small>Unidades acumuladas</small>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Catalogo</p>
+                            <h2>Productos recientes</h2>
+                        </div>
+                    </div>
+                    <div id="dashboardProducts" class="list"></div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Comercial</p>
+                            <h2>Pedidos recientes</h2>
+                        </div>
+                    </div>
+                    <div id="dashboardOrders" class="list"></div>
+                </article>
+            </section>
+        </section>
+
+        <section class="module-screen" data-screen="suppliers">
+            <div class="module-grid">
+                <article class="panel panel-span">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Listado</p>
+                            <h2>Proveedores registrados</h2>
+                        </div>
+                        <div class="panel-actions">
+                            <span class="tag" id="suppliersCount">0 registros</span>
+                            <button id="openSupplierModal" class="secondary-button" type="button">Nuevo proveedor</button>
+                        </div>
+                    </div>
+                    <div id="suppliersList" class="list"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="module-screen" data-screen="products">
+            <div class="module-grid">
+                <article class="panel panel-span">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Inventario</p>
+                            <h2>Productos registrados</h2>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="openProductModal" class="secondary-button" type="button">Nuevo producto</button>
+                        </div>
+                    </div>
+                    <div id="productsList" class="list"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="module-screen" data-screen="customers">
+            <div class="module-grid">
+                <article class="panel panel-span">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Base comercial</p>
+                            <h2>Clientes registrados</h2>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="openCustomerModal" class="secondary-button" type="button">Nuevo cliente</button>
+                        </div>
+                    </div>
+                    <div id="customersList" class="list"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="module-screen" data-screen="orders">
+            <div class="module-grid">
+                <article class="panel panel-span">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Seguimiento</p>
+                            <h2>Pedidos registrados</h2>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="openOrderModal" class="secondary-button" type="button">Nuevo pedido</button>
+                        </div>
+                    </div>
+                    <div id="ordersList" class="list"></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="module-screen" data-screen="deliveries">
+            <div class="module-grid">
+                <article class="panel panel-span">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Consulta</p>
+                            <h2>Historial de entregas</h2>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="openDeliveryModal" class="secondary-button" type="button">Nueva entrega</button>
+                        </div>
+                    </div>
+                    <div class="toolbar">
+                        <select id="historyCustomer"></select>
+                        <button id="loadHistoryBtn" class="secondary-button" type="button">Consultar</button>
+                    </div>
+                    <div id="deliveriesList" class="list"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<aside id="toast" class="toast hidden"></aside>
+<div id="modalOverlay" class="modal-overlay hidden">
+    <section class="modal" data-modal="supplier">
+        <div class="modal-head">
+            <div>
+                <p class="panel-kicker">Proveedor</p>
+                <h2 id="supplierModalTitle">Nuevo proveedor</h2>
+            </div>
+            <button class="icon-button" data-close-modal type="button">Cerrar</button>
+        </div>
+        <form id="supplierForm" class="form-grid modal-form">
+            <input type="hidden" name="id">
+            <label>
+                <span>Nombre</span>
+                <input name="nombre" required>
+            </label>
+            <label>
+                <span>Contacto</span>
+                <input name="contacto" required>
+            </label>
+            <label>
+                <span>Telefono</span>
+                <input name="telefono" required>
+            </label>
+            <label>
+                <span>Correo</span>
+                <input name="email" type="email" required>
+            </label>
+            <div class="modal-actions">
+                <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="modal" data-modal="product">
+        <div class="modal-head">
+            <div>
+                <p class="panel-kicker">Producto</p>
+                <h2 id="productModalTitle">Nuevo producto</h2>
+            </div>
+            <button class="icon-button" data-close-modal type="button">Cerrar</button>
+        </div>
+        <form id="productForm" class="form-grid modal-form">
+            <input type="hidden" name="id">
+            <label>
+                <span>Nombre</span>
+                <input name="nombre" required>
+            </label>
+            <label>
+                <span>Descripcion</span>
+                <textarea name="descripcion" required></textarea>
+            </label>
+            <div class="split-fields">
+                <label>
+                    <span>Precio</span>
+                    <input name="precio" type="number" step="0.01" min="0" required>
+                </label>
+                <label>
+                    <span>Stock</span>
+                    <input name="stock" type="number" min="0" required>
+                </label>
+            </div>
+            <label>
+                <span>Proveedor</span>
+                <select name="supplierId" id="productSupplier" required></select>
+            </label>
+            <div class="modal-actions">
+                <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="modal" data-modal="customer">
+        <div class="modal-head">
+            <div>
+                <p class="panel-kicker">Cliente</p>
+                <h2 id="customerModalTitle">Nuevo cliente</h2>
+            </div>
+            <button class="icon-button" data-close-modal type="button">Cerrar</button>
+        </div>
+        <form id="customerForm" class="form-grid modal-form">
+            <input type="hidden" name="id">
+            <label>
+                <span>Nombre</span>
+                <input name="nombre" required>
+            </label>
+            <label>
+                <span>Direccion</span>
+                <input name="direccion" required>
+            </label>
+            <label>
+                <span>Telefono</span>
+                <input name="telefono" required>
+            </label>
+            <label>
+                <span>Correo</span>
+                <input name="email" type="email" required>
+            </label>
+            <div class="modal-actions">
+                <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="modal" data-modal="order">
+        <div class="modal-head">
+            <div>
+                <p class="panel-kicker">Pedido</p>
+                <h2>Nuevo pedido</h2>
+            </div>
+            <div class="modal-head-actions">
+                <button id="addItemBtn" class="secondary-button" type="button">Agregar producto</button>
+                <button class="icon-button" data-close-modal type="button">Cerrar</button>
+            </div>
+        </div>
+        <form id="orderForm" class="form-grid modal-form">
+            <label>
+                <span>Cliente</span>
+                <select name="customerId" id="orderCustomer" required></select>
+            </label>
+            <div id="orderItems" class="stack"></div>
+            <div class="modal-actions">
+                <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+                <button type="submit">Guardar pedido</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="modal" data-modal="delivery">
+        <div class="modal-head">
+            <div>
+                <p class="panel-kicker">Entrega</p>
+                <h2>Nueva entrega</h2>
+            </div>
+            <button class="icon-button" data-close-modal type="button">Cerrar</button>
+        </div>
+        <form id="deliveryForm" class="form-grid modal-form">
+            <label>
+                <span>Pedido</span>
+                <select name="orderId" id="deliveryOrder" required></select>
+            </label>
+            <div class="split-fields">
+                <label>
+                    <span>Fecha</span>
+                    <input name="fechaEntrega" type="date" required>
+                </label>
+                <label>
+                    <span>Estado</span>
+                    <select name="estadoEntrega" required>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En ruta">En ruta</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button class="secondary-button" data-close-modal type="button">Cancelar</button>
+                <button type="submit">Guardar entrega</button>
+            </div>
+        </form>
+    </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
